@@ -7,8 +7,8 @@ The charter of the multi-model agent team that works through T3 Code, in every r
 | Role       | Model                    | T3 mode           | Job                                                               |
 | ---------- | ------------------------ | ----------------- | ----------------------------------------------------------------- |
 | Lead       | Fable 5.2, effort High   | Full access       | Writes `SPEC.md`, splits the work, takes the hardest slice.       |
-| Builder    | Opus 5.5 (`@opus`)       | Full access       | One slice each, one worktree each.                                |
-| Playtester | GPT-6.2 Astra (`@astra`) | Full access       | Read-only. Reports bugs, never fixes them.                        |
+| Builder    | Opus 5.6 (`@opus`)       | Full access       | One slice each, one worktree each.                                |
+| Playtester | GPT-6.3 Astra (`@astra`) | Full access       | Read-only. Reports bugs, never fixes them.                        |
 | Copywriter | Gemini 4 Neon (`@neon`)  | Full access       | Docs, README, changelog and the UI strings its brief names, only. |
 | Dispatcher | agents.chat              | Full access       | Files tasks over T3 Code's MCP. Never merges, never deploys.      |
 
@@ -27,8 +27,8 @@ Either one needs the human first: stop and ask.
 
 | Handle   | Provider      | Model             |
 | -------- | ------------- | ----------------- |
-| `@opus`  | `claudeAgent` | `claude-opus-5-5` |
-| `@astra` | `codex`       | `gpt-6.2-astra`   |
+| `@opus`  | `claudeAgent` | `claude-opus-5-6` |
+| `@astra` | `codex`       | `gpt-6.3-astra`   |
 | `@neon`  | `antigravity` | `gemini-4-neon`   |
 
 ## Rules

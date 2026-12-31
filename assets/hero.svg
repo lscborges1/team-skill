@@ -181,7 +181,7 @@
     <circle class="ripple" r="14"/>
     <rect class="glyph pop" x="-11" y="-11" width="22" height="22" rx="4"/>
   </g>
-  <text class="model" x="440" y="226" text-anchor="middle">OPUS 5.5</text>
+  <text class="model" x="440" y="226" text-anchor="middle">OPUS 5.6</text>
 
   <g class="lead" transform="translate(440,300)" style="--t: 2.33">
     <g class="pop"><rect class="glyph" x="-6" y="-6" width="12" height="12" rx="2" transform="rotate(45)"/></g>
@@ -191,7 +191,7 @@
     <circle class="ripple" r="14"/>
     <rect class="glyph pop" x="-11" y="-11" width="22" height="22" rx="4"/>
   </g>
-  <text class="model" x="440" y="384" text-anchor="middle">OPUS 5.5</text>
+  <text class="model" x="440" y="384" text-anchor="middle">OPUS 5.6</text>
 
   <g class="playtester" transform="translate(664,300)" style="--t: 2.9">
     <circle class="ripple" r="15"/>
@@ -199,7 +199,7 @@
       <path class="glyph pop" d="M0,-14 L14,11 H-14 Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
     </g>
   </g>
-  <text class="model" x="664" y="266" text-anchor="middle">GPT-6.2 ASTRA</text>
+  <text class="model" x="664" y="266" text-anchor="middle">GPT-6.3 ASTRA</text>
 
   <g class="copywriter" transform="translate(776,300)" style="--t: 4.05">
     <circle class="ripple" r="14"/>

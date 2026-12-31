@@ -162,12 +162,12 @@
   <g class="builder" transform="translate(52,322)">
     <rect class="glyph" x="-7" y="-7" width="14" height="14" rx="3"/>
     <text class="role" x="20" y="-1">Builders</text>
-    <text class="model" x="20" y="16">Opus 5.5</text>
+    <text class="model" x="20" y="16">Opus 5.6</text>
   </g>
   <g class="playtester" transform="translate(52,408)">
     <path class="glyph" d="M0,-8 L8,6 H-8 Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
     <text class="role" x="20" y="-1">Playtester</text>
-    <text class="model" x="20" y="16">GPT-6.2 Astra</text>
+    <text class="model" x="20" y="16">GPT-6.3 Astra</text>
   </g>
   <g class="copywriter" transform="translate(52,494)">
     <circle class="glyph" r="7.5"/>

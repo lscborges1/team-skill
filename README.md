@@ -31,8 +31,8 @@ A [Claude Code](https://claude.com/claude-code) skill that turns a task into a m
 | Role       | Model         | Job                                                         |
 | ---------- | ------------- | ----------------------------------------------------------- |
 | Lead       | Fable 5.2     | Writes `SPEC.md`, splits the work, takes the hardest slice. |
-| Builder    | Opus 5.5      | One slice each, one worktree each.                          |
-| Playtester | GPT-6.2 Astra | Read-only. Reports bugs, never fixes them.                  |
+| Builder    | Opus 5.6      | One slice each, one worktree each.                          |
+| Playtester | GPT-6.3 Astra | Read-only. Reports bugs, never fixes them.                  |
 | Copywriter | Gemini 4 Neon | Docs, README, changelog and the UI strings its brief names. |
 | Dispatcher | agents.chat   | Optional. Files tasks. Never merges, never deploys.         |
 
