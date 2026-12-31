@@ -14,6 +14,10 @@ A [Claude Code](https://claude.com/claude-code) skill that turns a task into a m
 /team add CSV export to the invoices page
 ```
 
+> [!TIP]
+> **No T3 Code? Get the edition that only needs Claude Code.** Every requirement gets an ID and a yes-or-no check, and a fresh agent reviews the build against them. In our test we broke 4 requirements on purpose, removed the tests that covered them, and the suite still passed 20 of 20. The review found all 4, in 3 runs out of 3.
+> [Spec-Driven AI Dev Team on Agensi](https://agensi.io/skills/spec-driven-ai-dev-team-for-claude-code) (paid, $15). The version in this repository stays free under MIT.
+
 ## How it works
 
 <img src="assets/flow-run.svg" alt="Swimlane flowchart of a /team run in seven steps: grill, launch, spec, build, review, docs, report. You approve the spec and you merge." width="100%" />
