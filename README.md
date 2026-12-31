@@ -1,8 +1,6 @@
 <div align="center">
 
-# /team
-
-**One command. Four models. One reviewed branch.**
+<img src="assets/hero.svg" alt="/team. One command. Four models. One reviewed branch." width="100%" />
 
 A [Claude Code](https://claude.com/claude-code) skill that turns a task into a multi-model team run inside [T3 Code](https://t3.codes): a Lead writes the spec, Builders work in parallel worktrees, a Playtester tries to break the result, and a Copywriter updates the docs. You approve the spec and you do the merge.
 
@@ -18,25 +16,7 @@ A [Claude Code](https://claude.com/claude-code) skill that turns a task into a m
 
 ## How it works
 
-```mermaid
-flowchart TD
-    start["/team task"] --> grill["Grilling<br/>task, acceptance test, decisions"]
-    grill --> lead["Lead thread<br/>Fable 5.2"]
-    lead --> spec["SPEC.md"]
-    spec --> approve{{"You approve the spec"}}
-    approve --> split["Lead splits the work into slices"]
-    split --> b1["Builder<br/>Opus 5.5, own worktree"]
-    split --> b2["Builder<br/>Opus 5.5, own worktree"]
-    split --> hard["Lead takes the hardest slice"]
-    b1 --> review["Playtester<br/>GPT-6.2 Astra, read-only"]
-    b2 --> review
-    hard --> review
-    review -- "bugs, up to 3 rounds" --> fix["Lead fixes"]
-    fix --> review
-    review -- "clean" --> docs["Copywriter<br/>Gemini 4 Neon"]
-    docs --> report["Report: slices, owners, tests, open risks"]
-    report --> merge{{"You merge"}}
-```
+<img src="assets/flow-run.svg" alt="Swimlane flowchart of a /team run in seven steps: grill, launch, spec, build, review, docs, report. You approve the spec and you merge." width="100%" />
 
 1. **Grill.** `/team` interviews you until three things are agreed: the task in one sentence, an acceptance test the Lead can check, and the decisions taken along the way. Pass an agents.chat task id instead of a description and the task body supplies them.
 2. **Launch.** It opens a new T3 Code thread titled `Lead: <task>` and hands you the link.
@@ -57,6 +37,8 @@ flowchart TD
 | Dispatcher | agents.chat   | Optional. Files tasks. Never merges, never deploys.         |
 
 A child agent sees its brief and nothing else, so every handoff uses one format:
+
+<img src="assets/flow-handoff.svg" alt="Flowchart of a handoff: the Lead writes a BRIEF, the child works in its own worktree until the DONE WHEN check passes, then sends the RETURN report back." width="100%" />
 
 ```text
 BRIEF FOR: @<model>
@@ -129,6 +111,8 @@ From a T3 Code thread inside a git repository:
 Prefer to start by hand? `TEAM.md` has the Lead prompt ready to paste into a new thread.
 
 ## More than one machine
+
+<img src="assets/flow-machines.svg" alt="Flowchart of placement: the Lead reads the load of three machines, skips the busy one and sends the child to the free machine with the most memory." width="100%" />
 
 If T3 Code is linked to several of your machines, the Lead spreads the children across them. Before each batch it reads every machine's load and sends each child to the machine with the most free memory that has the child's provider, the same repository, and what the brief's check needs. A slice whose check depends on something local (a `.env`, a running database, a signed-in CLI) stays on the Lead's machine. The rules are in the Machines section of `TEAM.md`.
 

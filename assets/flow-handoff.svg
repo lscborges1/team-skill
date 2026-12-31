@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="404" viewBox="0 0 960 404" role="img" aria-labelledby="title desc">
+  <title id="title">How a handoff works</title>
+  <desc id="desc">Flowchart. The Lead writes a BRIEF with seven fields: for, role, goal, context, done when, do not, return. The child agent works in its own worktree and sees only that brief. It keeps working until the DONE WHEN check passes, then sends the RETURN report back to the Lead.</desc>
+
+  <style>
+    svg {
+      --T: 10s;
+      --text: #eef0f6;
+      --muted: #8b93a7;
+      --you: #eef0f6;
+      --lead: #f6c453;
+      --builder: #6aa5ff;
+      --no: #ff6b6b;
+      --ok: #5ee08a;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    }
+    .you { color: var(--you); }
+    .lead { color: var(--lead); }
+    .builder { color: var(--builder); }
+    .no { color: var(--no); }
+    .ok { color: var(--ok); }
+
+    text { font-family: var(--sans); }
+    .kicker { font: 600 12px var(--mono); letter-spacing: 2px; fill: var(--muted); }
+    .note { font: 500 11px var(--mono); fill: var(--muted); }
+    .glyph { fill: currentColor; }
+    .base { fill: #161a28; stroke: currentColor; stroke-opacity: .5; stroke-width: 1.5; }
+    .tint { fill: currentColor; fill-opacity: .16; stroke: currentColor; stroke-width: 1.5; opacity: 0; }
+    .ripple { fill: none; stroke: currentColor; stroke-width: 2; opacity: 0; }
+    .l1 { font-size: 14px; font-weight: 600; fill: var(--text); text-anchor: middle; }
+    .l2 { font-size: 11px; fill: var(--muted); text-anchor: middle; }
+    .gate-text { font: 600 11px var(--mono); letter-spacing: 1px; fill: var(--text); text-anchor: middle; }
+    .edge { fill: none; stroke: #3b445a; stroke-width: 1.75; marker-end: url(#arrow); }
+    .comet { fill: none; stroke: currentColor; stroke-width: 3.5; stroke-linecap: round; stroke-dasharray: 12 300; stroke-dashoffset: 14; opacity: 0; }
+    .worktree { fill: #10131b; stroke: #3b445a; stroke-width: 1.5; stroke-dasharray: 5 6; }
+    .card { fill: #131724; stroke: #2c3447; stroke-width: 1.5; }
+    .key { font: 600 11px var(--mono); letter-spacing: .5px; fill: #a9905a; }
+    .value { font-size: 12.5px; fill: var(--text); }
+    .row { fill: currentColor; fill-opacity: .14; opacity: 0; }
+
+    /* Every beat shares the 10s loop. --t is the second it fires. */
+    .comet, .pop, .tint, .ripple, .shake, .badge, .row {
+      transform-origin: 0 0;
+      animation-duration: var(--T);
+      animation-iteration-count: infinite;
+      animation-delay: calc(var(--t, 0) * 1s);
+    }
+    .comet { animation-name: travel; }
+    .comet.long { animation-name: travel-long; }
+    .pop { animation-name: pop; }
+    .tint, .row { animation-name: lit; }
+    .ripple { animation-name: ripple; }
+    .shake { animation-name: shake; }
+    .badge { animation-name: badge; animation-fill-mode: backwards; }
+
+    @keyframes travel {
+      0% { stroke-dashoffset: 14; opacity: 1; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+      6% { stroke-dashoffset: -102; opacity: 1; }
+      6.01%, 100% { stroke-dashoffset: -102; opacity: 0; }
+    }
+    @keyframes travel-long {
+      0% { stroke-dashoffset: 14; opacity: 1; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+      11% { stroke-dashoffset: -102; opacity: 1; }
+      11.01%, 100% { stroke-dashoffset: -102; opacity: 0; }
+    }
+    @keyframes pop {
+      0% { transform: scale(1); animation-timing-function: cubic-bezier(.2, 0, 0, 1); }
+      1.5% { transform: scale(1.06); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+      4.5%, 100% { transform: scale(1); }
+    }
+    @keyframes lit {
+      0% { opacity: 0; animation-timing-function: cubic-bezier(.2, 0, 0, 1); }
+      3%, 12% { opacity: 1; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+      17%, 100% { opacity: 0; }
+    }
+    @keyframes ripple {
+      0% { opacity: .7; transform: scale(1); animation-timing-function: cubic-bezier(.1, .6, .2, 1); }
+      9%, 100% { opacity: 0; transform: scale(1.16, 1.32); }
+    }
+    @keyframes shake {
+      0%, 4%, 100% { transform: translateX(0); }
+      1% { transform: translateX(-3px); }
+      2% { transform: translateX(3px); }
+      3% { transform: translateX(-2px); }
+    }
+    @keyframes badge {
+      0% { transform: scale(0); animation-timing-function: cubic-bezier(.2, 0, 0, 1); }
+      2.5% { transform: scale(1.2); }
+      4.5%, 26% { transform: scale(1); animation-timing-function: cubic-bezier(.3, 0, 1, 1); }
+      29%, 100% { transform: scale(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+    }
+  </style>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#56607a"/>
+    </marker>
+    <rect id="box" x="-56" y="-28" width="112" height="56" rx="12"/>
+    <path id="gate" d="M-58,0 L0,-40 L58,0 L0,40 Z" stroke-linejoin="round"/>
+    <rect id="row" x="228" y="-17" width="248" height="24" rx="6"/>
+    <g id="check">
+      <circle r="9" fill="#5ee08a"/>
+      <path d="M-4,.3 L-1.1,3.2 L4.3,-3.2" fill="none" stroke="#0c0e14" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <path id="to-brief" pathLength="100" d="M160,214 H214"/>
+    <path id="to-child" pathLength="100" d="M486,190 H560"/>
+    <path id="to-check" pathLength="100" d="M676,190 H774"/>
+    <path id="not-yet" pathLength="100" d="M836,150 V148 Q836,136 824,136 H632 Q620,136 620,148 V158"/>
+    <path id="return" pathLength="100" d="M836,230 V344 Q836,356 824,356 H116 Q104,356 104,344 V246"/>
+  </defs>
+
+  <rect width="960" height="404" rx="28" fill="#0c0e14"/>
+  <rect x=".75" y=".75" width="958.5" height="402.5" rx="27.25" fill="none" stroke="#232938" stroke-width="1.5"/>
+
+  <text class="kicker" x="44" y="58">THE HANDOFF</text>
+  <text class="note" x="44" y="77">A child agent sees its brief and nothing else.</text>
+
+  <rect class="worktree" x="536" y="104" width="388" height="178" rx="18"/>
+  <text class="kicker" x="556" y="264" style="font-size: 10.5px">ITS OWN WORKTREE</text>
+
+  <g class="edge">
+    <use href="#to-brief"/><use href="#to-child"/><use href="#to-check"/><use href="#not-yet"/><use href="#return"/>
+  </g>
+  <text class="note" x="728" y="124" text-anchor="middle">not yet: keep working</text>
+  <text class="note" x="848" y="254">passes</text>
+  <text class="note" x="470" y="380" text-anchor="middle">RETURN: files changed, test output, anything unsure</text>
+
+  <use href="#to-brief" class="comet lead" style="--t: .8"/>
+  <use href="#to-child" class="comet lead" style="--t: 2.3"/>
+  <use href="#to-check" class="comet builder" style="--t: 3.5"/>
+  <use href="#not-yet" class="comet long no" style="--t: 4.4"/>
+  <use href="#to-check" class="comet builder" style="--t: 6"/>
+  <use href="#return" class="comet long builder" style="--t: 7"/>
+
+  <!-- The BRIEF: the only thing that crosses to the child. -->
+  <g class="lead">
+    <path class="card" d="M230,104 H462 L486,128 V318 Q486,330 474,330 H230 Q218,330 218,318 V116 Q218,104 230,104 Z"/>
+    <path d="M462,104 V122 Q462,128 468,128 H486" fill="none" stroke="#2c3447" stroke-width="1.5"/>
+    <text class="kicker" x="238" y="132" style="fill: #f6c453">BRIEF</text>
+
+    <g transform="translate(0,160)"><use href="#row" class="row" style="--t: 1.3"/><text class="key" x="238">FOR</text><text class="value" x="322">@opus</text></g>
+    <g transform="translate(0,186)"><use href="#row" class="row" style="--t: 1.39"/><text class="key" x="238">ROLE</text><text class="value" x="322">builder</text></g>
+    <g transform="translate(0,212)"><use href="#row" class="row" style="--t: 1.48"/><text class="key" x="238">GOAL</text><text class="value" x="322">one slice, one sentence</text></g>
+    <g transform="translate(0,238)"><use href="#row" class="row" style="--t: 1.57"/><text class="key" x="238">CONTEXT</text><text class="value" x="322">SPEC.md section, files</text></g>
+    <g transform="translate(0,264)">
+      <use href="#row" class="row" style="--t: 1.66"/>
+      <use href="#row" class="row no" style="--t: 4"/>
+      <use href="#row" class="row ok" style="--t: 6.5"/>
+      <text class="key" x="238">DONE WHEN</text><text class="value" x="322">the slice's tests pass</text>
+    </g>
+    <g transform="translate(0,290)"><use href="#row" class="row" style="--t: 1.75"/><text class="key" x="238">DO NOT</text><text class="value" x="322">touch other paths</text></g>
+    <g transform="translate(0,316)"><use href="#row" class="row" style="--t: 1.84"/><text class="key" x="238">RETURN</text><text class="value" x="322">files, tests, doubts</text></g>
+  </g>
+
+  <g class="lead" transform="translate(104,214)" style="--t: .3">
+    <use href="#box" class="ripple"/>
+    <use href="#box" class="ripple" style="--t: 8.1"/>
+    <g class="pop">
+      <use href="#box" class="base"/><use href="#box" class="tint"/><use href="#box" class="tint" style="--t: 8.1"/>
+      <text class="l1" y="-2">Lead</text><text class="l2" y="15">writes the brief</text>
+    </g>
+  </g>
+
+  <g class="builder" transform="translate(620,190)" style="--t: 2.9">
+    <use href="#box" class="ripple"/>
+    <use href="#box" class="ripple" style="--t: 5.4"/>
+    <g class="pop">
+      <use href="#box" class="base"/><use href="#box" class="tint"/><use href="#box" class="tint" style="--t: 5.4"/>
+      <text class="l1" y="-2">Builder</text><text class="l2" y="15">works the slice</text>
+    </g>
+  </g>
+
+  <g class="you" transform="translate(836,190)">
+    <g class="shake" style="--t: 4">
+      <use href="#gate" class="base"/>
+      <use href="#gate" class="tint no" style="--t: 4"/>
+      <use href="#gate" class="tint ok" style="--t: 6.5"/>
+      <text class="gate-text" y="-3">DONE</text><text class="gate-text" y="12">WHEN?</text>
+    </g>
+    <g transform="translate(34,-28)"><use href="#check" class="badge" style="--t: 6.5"/></g>
+  </g>
+</svg>

@@ -1,0 +1,312 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="562" viewBox="0 0 960 562" role="img" aria-labelledby="title desc">
+  <title id="title">How a /team run works</title>
+  <desc id="desc">Swimlane flowchart in seven steps. You run /team and get grilled. A Lead thread opens. The Lead writes SPEC.md and you approve it. The Lead splits the work and Builders build slices in their own worktrees. The Playtester reports bugs and the Lead fixes them, for three rounds at most. The Copywriter updates docs and copy. The Lead reports and you merge.</desc>
+
+  <style>
+    svg {
+      --T: 20s;
+      --text: #eef0f6;
+      --muted: #8b93a7;
+      --you: #eef0f6;
+      --lead: #f6c453;
+      --builder: #6aa5ff;
+      --playtester: #ff6b6b;
+      --copywriter: #4fd8c4;
+      --ok: #5ee08a;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    }
+    .you { color: var(--you); }
+    .lead { color: var(--lead); }
+    .builder { color: var(--builder); }
+    .playtester { color: var(--playtester); }
+    .copywriter { color: var(--copywriter); }
+    .ok { color: var(--ok); }
+
+    text { font-family: var(--sans); }
+    .kicker { font: 600 12px var(--mono); letter-spacing: 2px; fill: var(--muted); }
+    .note { font: 500 11px var(--mono); fill: var(--muted); }
+    .step-n { font: 600 11px var(--mono); letter-spacing: 1px; fill: #5d667c; text-anchor: middle; }
+    .step { font-size: 14px; font-weight: 600; fill: var(--muted); text-anchor: middle; }
+    .col .step { fill: #ffffff; }
+    .col .step-n { fill: var(--lead); }
+    .band { fill: #ffffff; fill-opacity: .05; }
+    .lane { fill: #11141d; }
+    .role { font-size: 14px; font-weight: 600; fill: var(--text); }
+    .model { font: 500 11px var(--mono); fill: var(--muted); }
+    .glyph { fill: currentColor; }
+
+    .base { fill: #161a28; stroke: currentColor; stroke-opacity: .5; stroke-width: 1.5; }
+    .tint { fill: currentColor; fill-opacity: .16; stroke: currentColor; stroke-width: 1.5; opacity: 0; }
+    .ripple { fill: none; stroke: currentColor; stroke-width: 2; opacity: 0; }
+    .l1 { font-size: 12.5px; font-weight: 600; fill: var(--text); text-anchor: middle; }
+    .l1.cmd { font-family: var(--mono); font-size: 12px; }
+    .l2 { font-size: 11px; fill: var(--muted); text-anchor: middle; }
+    .edge { fill: none; stroke: #3b445a; stroke-width: 1.75; marker-end: url(#arrow); }
+    .comet { fill: none; stroke: currentColor; stroke-width: 3.5; stroke-linecap: round; stroke-dasharray: 14 300; stroke-dashoffset: 16; opacity: 0; }
+
+    /* Every beat shares the 20s loop. --t is the second it fires. */
+    .comet, .pop, .tint, .ripple, .shake, .badge {
+      transform-origin: 0 0;
+      animation-duration: var(--T);
+      animation-iteration-count: infinite;
+      animation-delay: calc(var(--t, 0) * 1s);
+    }
+    .comet { animation-name: travel; }
+    .comet.long { animation-name: travel-long; }
+    .pop { animation-name: pop; }
+    .tint { animation-name: lit; }
+    .ripple { animation-name: ripple; }
+    .shake { animation-name: shake; }
+    .badge { animation-name: badge; animation-fill-mode: backwards; }
+    .col { opacity: 0; animation-duration: var(--T); animation-iteration-count: infinite; }
+    .c1 { animation-name: c1; } .c2 { animation-name: c2; } .c3 { animation-name: c3; } .c4 { animation-name: c4; }
+    .c5 { animation-name: c5; } .c6 { animation-name: c6; } .c7 { animation-name: c7; }
+
+    @keyframes travel {
+      0% { stroke-dashoffset: 16; opacity: 1; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+      3.25% { stroke-dashoffset: -102; opacity: 1; }
+      3.26%, 100% { stroke-dashoffset: -102; opacity: 0; }
+    }
+    @keyframes travel-long {
+      0% { stroke-dashoffset: 16; opacity: 1; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+      5% { stroke-dashoffset: -102; opacity: 1; }
+      5.01%, 100% { stroke-dashoffset: -102; opacity: 0; }
+    }
+    @keyframes pop {
+      0% { transform: scale(1); animation-timing-function: cubic-bezier(.2, 0, 0, 1); }
+      .75% { transform: scale(1.07); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+      2.25%, 100% { transform: scale(1); }
+    }
+    @keyframes lit {
+      0% { opacity: 0; animation-timing-function: cubic-bezier(.2, 0, 0, 1); }
+      1.5%, 7% { opacity: 1; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+      10%, 100% { opacity: 0; }
+    }
+    @keyframes ripple {
+      0% { opacity: .7; transform: scale(1); animation-timing-function: cubic-bezier(.1, .6, .2, 1); }
+      4.5%, 100% { opacity: 0; transform: scale(1.18, 1.38); }
+    }
+    @keyframes shake {
+      0%, 2%, 100% { transform: translateX(0); }
+      .5% { transform: translateX(-3px); }
+      1% { transform: translateX(3px); }
+      1.5% { transform: translateX(-2px); }
+    }
+    @keyframes badge {
+      0% { transform: scale(0); animation-timing-function: cubic-bezier(.2, 0, 0, 1); }
+      1.25% { transform: scale(1.2); }
+      2.25%, 14% { transform: scale(1); animation-timing-function: cubic-bezier(.3, 0, 1, 1); }
+      15.5%, 100% { transform: scale(0); }
+    }
+    @keyframes c1 { 0%, 2.5% { opacity: 0; } 4%, 8.75% { opacity: 1; } 10.25%, 100% { opacity: 0; } }
+    @keyframes c2 { 0%, 8.75% { opacity: 0; } 10.25%, 15% { opacity: 1; } 16.5%, 100% { opacity: 0; } }
+    @keyframes c3 { 0%, 15% { opacity: 0; } 16.5%, 28.75% { opacity: 1; } 30.25%, 100% { opacity: 0; } }
+    @keyframes c4 { 0%, 28.75% { opacity: 0; } 30.25%, 42.5% { opacity: 1; } 44%, 100% { opacity: 0; } }
+    @keyframes c5 { 0%, 42.5% { opacity: 0; } 44%, 63.75% { opacity: 1; } 65.25%, 100% { opacity: 0; } }
+    @keyframes c6 { 0%, 63.75% { opacity: 0; } 65.25%, 72.5% { opacity: 1; } 74%, 100% { opacity: 0; } }
+    @keyframes c7 { 0%, 72.5% { opacity: 0; } 74%, 95% { opacity: 1; } 96.5%, 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+    }
+  </style>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#56607a"/>
+    </marker>
+    <rect id="box" x="-44" y="-23" width="88" height="46" rx="10"/>
+    <g id="check">
+      <circle r="8" fill="#5ee08a"/>
+      <path d="M-3.6,.3 L-1,2.9 L3.9,-2.9" fill="none" stroke="#0c0e14" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <path id="e1" pathLength="100" d="M285,150 H336 Q348,150 348,162 V210"/>
+    <path id="e2" pathLength="100" d="M392,236 H408"/>
+    <path id="e3" pathLength="100" d="M455,213 V176"/>
+    <path id="e4" pathLength="100" d="M499,150 H550 Q562,150 562,162 V210"/>
+    <path id="e5" pathLength="100" d="M562,259 V296"/>
+    <path id="e6" pathLength="100" d="M562,355 V396 Q562,408 574,408 H622"/>
+    <path id="e7-bugs" pathLength="100" d="M659,385 V262"/>
+    <path id="e7-fixes" pathLength="100" d="M679,259 V382"/>
+    <path id="e8" pathLength="100" d="M713,408 H764 Q776,408 776,420 V468"/>
+    <path id="e9" pathLength="100" d="M820,494 H871 Q883,494 883,482 V262"/>
+    <path id="e10" pathLength="100" d="M883,213 V176"/>
+  </defs>
+
+  <rect width="960" height="562" rx="28" fill="#0c0e14"/>
+  <rect x=".75" y=".75" width="958.5" height="560.5" rx="27.25" fill="none" stroke="#232938" stroke-width="1.5"/>
+
+  <text class="kicker" x="44" y="74">THE RUN</text>
+  <text class="note" x="44" y="93">7 steps, 2 human gates</text>
+
+  <!-- Swimlanes: one per role. -->
+  <g>
+    <rect class="lane" x="24" y="113" width="912" height="74" rx="14"/>
+    <rect class="lane" x="24" y="199" width="912" height="74" rx="14"/>
+    <rect class="lane" x="24" y="285" width="912" height="74" rx="14"/>
+    <rect class="lane" x="24" y="371" width="912" height="74" rx="14"/>
+    <rect class="lane" x="24" y="457" width="912" height="74" rx="14"/>
+  </g>
+
+  <g class="you" transform="translate(52,150)">
+    <circle r="6.5" fill="none" stroke="currentColor" stroke-width="2.5"/>
+    <text class="role" x="20" y="-1">You</text>
+    <text class="model" x="20" y="16">the human</text>
+  </g>
+  <g class="lead" transform="translate(52,236)">
+    <rect class="glyph" x="-6.5" y="-6.5" width="13" height="13" rx="2" transform="rotate(45)"/>
+    <text class="role" x="20" y="-1">Lead</text>
+    <text class="model" x="20" y="16">Fable 5.2</text>
+  </g>
+  <g class="builder" transform="translate(52,322)">
+    <rect class="glyph" x="-7" y="-7" width="14" height="14" rx="3"/>
+    <text class="role" x="20" y="-1">Builders</text>
+    <text class="model" x="20" y="16">Opus 5.5</text>
+  </g>
+  <g class="playtester" transform="translate(52,408)">
+    <path class="glyph" d="M0,-8 L8,6 H-8 Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+    <text class="role" x="20" y="-1">Playtester</text>
+    <text class="model" x="20" y="16">GPT-6.2 Astra</text>
+  </g>
+  <g class="copywriter" transform="translate(52,494)">
+    <circle class="glyph" r="7.5"/>
+    <text class="role" x="20" y="-1">Copywriter</text>
+    <text class="model" x="20" y="16">Gemini 4 Neon</text>
+  </g>
+
+  <!-- Step headers. The .col copy lights up while its step is playing. -->
+  <g>
+    <text class="step-n" x="241" y="72">01</text><text class="step" x="241" y="93">Grill</text>
+    <text class="step-n" x="348" y="72">02</text><text class="step" x="348" y="93">Launch</text>
+    <text class="step-n" x="455" y="72">03</text><text class="step" x="455" y="93">Spec</text>
+    <text class="step-n" x="562" y="72">04</text><text class="step" x="562" y="93">Build</text>
+    <text class="step-n" x="669" y="72">05</text><text class="step" x="669" y="93">Review</text>
+    <text class="step-n" x="776" y="72">06</text><text class="step" x="776" y="93">Docs</text>
+    <text class="step-n" x="883" y="72">07</text><text class="step" x="883" y="93">Report</text>
+  </g>
+  <g class="col c1"><rect class="band" x="191" y="52" width="100" height="486" rx="14"/><text class="step-n" x="241" y="72">01</text><text class="step" x="241" y="93">Grill</text></g>
+  <g class="col c2"><rect class="band" x="298" y="52" width="100" height="486" rx="14"/><text class="step-n" x="348" y="72">02</text><text class="step" x="348" y="93">Launch</text></g>
+  <g class="col c3"><rect class="band" x="405" y="52" width="100" height="486" rx="14"/><text class="step-n" x="455" y="72">03</text><text class="step" x="455" y="93">Spec</text></g>
+  <g class="col c4"><rect class="band" x="512" y="52" width="100" height="486" rx="14"/><text class="step-n" x="562" y="72">04</text><text class="step" x="562" y="93">Build</text></g>
+  <g class="col c5"><rect class="band" x="619" y="52" width="100" height="486" rx="14"/><text class="step-n" x="669" y="72">05</text><text class="step" x="669" y="93">Review</text></g>
+  <g class="col c6"><rect class="band" x="726" y="52" width="100" height="486" rx="14"/><text class="step-n" x="776" y="72">06</text><text class="step" x="776" y="93">Docs</text></g>
+  <g class="col c7"><rect class="band" x="833" y="52" width="100" height="486" rx="14"/><text class="step-n" x="883" y="72">07</text><text class="step" x="883" y="93">Report</text></g>
+
+  <!-- Edges, then the comets that travel them. -->
+  <g class="edge">
+    <use href="#e1"/><use href="#e2"/><use href="#e3"/><use href="#e4"/><use href="#e5"/><use href="#e6"/>
+    <use href="#e7-bugs"/><use href="#e7-fixes"/><use href="#e8"/><use href="#e9"/><use href="#e10"/>
+  </g>
+  <text class="note" x="651" y="326" text-anchor="end">bugs</text>
+  <text class="note" x="687" y="326">fixes</text>
+
+  <use href="#e1" class="comet you" style="--t: 1.1"/>
+  <use href="#e2" class="comet lead" style="--t: 2.4"/>
+  <use href="#e3" class="comet lead" style="--t: 3.6"/>
+  <use href="#e4" class="comet you" style="--t: 5.1"/>
+  <use href="#e5" class="comet lead" style="--t: 6.4"/>
+  <use href="#e6" class="comet builder" style="--t: 7.75"/>
+  <use href="#e7-bugs" class="comet playtester" style="--t: 9.25"/>
+  <use href="#e7-fixes" class="comet lead" style="--t: 10.6"/>
+  <use href="#e8" class="comet playtester" style="--t: 12"/>
+  <use href="#e9" class="comet long copywriter" style="--t: 13.5"/>
+  <use href="#e10" class="comet lead" style="--t: 15.25"/>
+
+  <!-- Nodes. -->
+  <g class="you" transform="translate(241,150)" style="--t: .5">
+    <use href="#box" class="ripple"/>
+    <g class="pop">
+      <use href="#box" class="base"/><use href="#box" class="tint"/>
+      <text class="l1 cmd" y="-3">/team task</text><text class="l2" y="13">get grilled</text>
+    </g>
+  </g>
+
+  <g class="lead" transform="translate(348,236)" style="--t: 1.75">
+    <use href="#box" class="ripple"/>
+    <g class="pop">
+      <use href="#box" class="base"/><use href="#box" class="tint"/>
+      <text class="l1" y="-3">Open thread</text><text class="l2" y="13">link to you</text>
+    </g>
+  </g>
+
+  <g class="lead" transform="translate(455,236)" style="--t: 3">
+    <use href="#box" class="ripple"/>
+    <g class="pop">
+      <use href="#box" class="base"/><use href="#box" class="tint"/>
+      <text class="l1 cmd" y="-3">SPEC.md</text><text class="l2" y="13">risks + tests</text>
+    </g>
+  </g>
+
+  <g class="you" transform="translate(455,150)" style="--t: 4.25">
+    <use href="#box" class="ripple"/>
+    <g class="pop">
+      <use href="#box" class="base"/><use href="#box" class="tint"/>
+      <text class="l1" y="-3">Approve</text><text class="l2" y="13">or push back</text>
+    </g>
+    <g transform="translate(40,-20)"><use href="#check" class="badge"/></g>
+  </g>
+
+  <g class="lead" transform="translate(562,236)" style="--t: 5.75">
+    <use href="#box" class="ripple"/>
+    <g class="pop">
+      <use href="#box" class="base"/><use href="#box" class="tint"/>
+      <text class="l1" y="-3">Split work</text><text class="l2" y="13">keep hardest</text>
+    </g>
+  </g>
+
+  <g class="builder" transform="translate(562,322)" style="--t: 7">
+    <use href="#box" class="ripple"/>
+    <g transform="translate(8,8)"><use href="#box" class="base pop" style="--t: 7.16"/></g>
+    <g transform="translate(4,4)"><use href="#box" class="base pop" style="--t: 7.08"/></g>
+    <g class="pop">
+      <use href="#box" class="base"/><use href="#box" class="tint"/>
+      <text class="l1" y="-3">Build slices</text><text class="l2" y="13">own worktrees</text>
+    </g>
+  </g>
+
+  <g class="lead" transform="translate(669,236)" style="--t: 9.9">
+    <use href="#box" class="ripple"/>
+    <g class="pop">
+      <use href="#box" class="base"/><use href="#box" class="tint"/>
+      <text class="l1" y="-3">Fix bugs</text><text class="l2" y="13">max 3 rounds</text>
+    </g>
+  </g>
+
+  <g class="playtester" transform="translate(669,408)" style="--t: 8.5">
+    <use href="#box" class="ripple"/>
+    <use href="#box" class="ripple ok" style="--t: 11.25"/>
+    <g class="shake">
+      <g class="pop">
+        <use href="#box" class="base"/><use href="#box" class="tint"/>
+        <use href="#box" class="tint ok" style="--t: 11.25"/>
+        <text class="l1" y="-3">Break it</text><text class="l2" y="13">read-only</text>
+      </g>
+    </g>
+  </g>
+
+  <g class="copywriter" transform="translate(776,494)" style="--t: 12.75">
+    <use href="#box" class="ripple"/>
+    <g class="pop">
+      <use href="#box" class="base"/><use href="#box" class="tint"/>
+      <text class="l1" y="-3">Docs + copy</text><text class="l2" y="13">README, UI</text>
+    </g>
+  </g>
+
+  <g class="lead" transform="translate(883,236)" style="--t: 14.5">
+    <use href="#box" class="ripple"/>
+    <g class="pop">
+      <use href="#box" class="base"/><use href="#box" class="tint"/>
+      <text class="l1" y="-3">Report</text><text class="l2" y="13">tests, risks</text>
+    </g>
+  </g>
+
+  <g class="you" transform="translate(883,150)" style="--t: 15.9">
+    <use href="#box" class="ripple"/>
+    <g class="pop">
+      <use href="#box" class="base"/><use href="#box" class="tint"/>
+      <text class="l1" y="-3">Merge</text><text class="l2" y="13">your call</text>
+    </g>
+    <g transform="translate(40,-20)"><use href="#check" class="badge"/></g>
+  </g>
+</svg>

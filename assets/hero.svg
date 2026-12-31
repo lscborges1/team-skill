@@ -1,0 +1,221 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="456" viewBox="0 0 960 456" role="img" aria-labelledby="title desc">
+  <title id="title">/team</title>
+  <desc id="desc">One command enters from the left, forks into parallel lanes run by four models, and merges into one reviewed branch that you approve.</desc>
+
+  <style>
+    svg {
+      --T: 10s;
+      --ink: #0c0e14;
+      --text: #eef0f6;
+      --muted: #8b93a7;
+      --you: #eef0f6;
+      --lead: #f6c453;
+      --builder: #6aa5ff;
+      --playtester: #ff6b6b;
+      --copywriter: #4fd8c4;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    }
+    .you { color: var(--you); }
+    .lead { color: var(--lead); }
+    .builder { color: var(--builder); }
+    .playtester { color: var(--playtester); }
+    .copywriter { color: var(--copywriter); }
+
+    .letter { fill: none; stroke: var(--text); stroke-width: 13; stroke-linecap: round; stroke-linejoin: round; }
+    .letter.slash { stroke: var(--lead); }
+    .kicker { font: 600 12px var(--mono); letter-spacing: 2px; fill: var(--muted); }
+    .model { font: 600 11px var(--mono); letter-spacing: 1.5px; fill: var(--muted); }
+    .caption { font: 600 21px var(--sans); fill: #a3abbd; }
+
+    .lane { fill: none; stroke: currentColor; stroke-opacity: .34; stroke-width: 3; stroke-linecap: round; }
+    .glyph { fill: currentColor; }
+    .comet { fill: none; stroke: currentColor; stroke-width: 5; stroke-linecap: round; stroke-dasharray: 12 300; stroke-dashoffset: 14; opacity: 0; }
+    .ripple { fill: none; stroke: currentColor; stroke-width: 2; opacity: 0; }
+    .pop, .ripple, .shake, .seal, .glow { transform-box: fill-box; transform-origin: center; }
+
+    /* Every beat shares the 10s loop. --t is the second it fires. */
+    .comet, .pop, .ripple, .shake {
+      animation-duration: var(--T);
+      animation-iteration-count: infinite;
+      animation-delay: calc(var(--t, 0) * 1s);
+    }
+    .comet { animation-name: travel; }
+    .comet.long { animation-name: travel-long; }
+    .pop { animation-name: pop; }
+    .ripple { animation-name: ripple; }
+    .shake { animation-name: shake; }
+    .glow { animation: breathe var(--T) ease-in-out infinite; }
+    .caption.one { animation: caption-one var(--T) infinite; }
+    .caption.two { animation: caption-two var(--T) infinite; }
+    .caption.three { animation: caption-three var(--T) infinite; }
+    .seal { animation: seal var(--T) infinite; }
+    .check { stroke-dasharray: 22; animation: check var(--T) infinite; }
+
+    @keyframes travel {
+      0% { stroke-dashoffset: 14; opacity: 1; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+      6% { stroke-dashoffset: -102; opacity: 1; }
+      6.01%, 100% { stroke-dashoffset: -102; opacity: 0; }
+    }
+    @keyframes travel-long {
+      0% { stroke-dashoffset: 14; opacity: 1; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+      11% { stroke-dashoffset: -102; opacity: 1; }
+      11.01%, 100% { stroke-dashoffset: -102; opacity: 0; }
+    }
+    @keyframes pop {
+      0% { transform: scale(1); animation-timing-function: cubic-bezier(.2, 0, 0, 1); }
+      1.5% { transform: scale(1.32); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+      4.5%, 100% { transform: scale(1); }
+    }
+    @keyframes ripple {
+      0% { opacity: .85; transform: scale(1); animation-timing-function: cubic-bezier(.1, .6, .2, 1); }
+      8%, 100% { opacity: 0; transform: scale(2.5); }
+    }
+    @keyframes shake {
+      0%, 4%, 100% { transform: translateX(0); }
+      1% { transform: translateX(-3px); }
+      2% { transform: translateX(3px); }
+      3% { transform: translateX(-2px); }
+    }
+    @keyframes breathe {
+      0%, 100% { opacity: .55; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.06); }
+    }
+    @keyframes caption-one {
+      0%, 3% { fill: #a3abbd; }
+      6%, 86% { fill: #ffffff; }
+      92%, 100% { fill: #a3abbd; }
+    }
+    @keyframes caption-two {
+      0%, 17% { fill: #a3abbd; }
+      20%, 86% { fill: #ffffff; }
+      92%, 100% { fill: #a3abbd; }
+    }
+    @keyframes caption-three {
+      0%, 50% { fill: #a3abbd; }
+      53%, 86% { fill: #ffffff; }
+      92%, 100% { fill: #a3abbd; }
+    }
+    @keyframes seal {
+      0%, 50% { transform: scale(0); animation-timing-function: cubic-bezier(.2, 0, 0, 1); }
+      52% { transform: scale(1.18); }
+      54%, 86% { transform: scale(1); animation-timing-function: cubic-bezier(.3, 0, 1, 1); }
+      90%, 100% { transform: scale(0); }
+    }
+    @keyframes check {
+      0%, 52% { stroke-dashoffset: 22; animation-timing-function: cubic-bezier(.2, 0, 0, 1); }
+      56%, 88% { stroke-dashoffset: 0; }
+      90%, 100% { stroke-dashoffset: 22; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+    }
+  </style>
+
+  <defs>
+    <clipPath id="panel"><rect width="960" height="456" rx="28"/></clipPath>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1" fill="#1c2130"/>
+    </pattern>
+    <radialGradient id="warm">
+      <stop offset="0" stop-color="#f6c453" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#f6c453" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cool">
+      <stop offset="0" stop-color="#6aa5ff" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#6aa5ff" stop-opacity="0"/>
+    </radialGradient>
+
+    <path id="slash" pathLength="100" d="M6,14 L50,-104"/>
+    <path id="in" pathLength="100" d="M72,300 H236"/>
+    <path id="lane-up" pathLength="100" d="M268,300 C308,300 300,252 340,252 H540 C580,252 572,300 612,300 H646"/>
+    <path id="lane-mid" pathLength="100" d="M268,300 H646"/>
+    <path id="lane-low" pathLength="100" d="M268,300 C308,300 300,348 340,348 H540 C580,348 572,300 612,300 H646"/>
+    <path id="to-docs" pathLength="100" d="M682,300 H760"/>
+    <path id="to-you" pathLength="100" d="M792,300 H868"/>
+  </defs>
+
+  <g clip-path="url(#panel)">
+    <rect width="960" height="456" fill="#0c0e14"/>
+    <rect width="960" height="456" fill="url(#dots)"/>
+    <ellipse class="glow" cx="300" cy="300" rx="300" ry="170" fill="url(#warm)"/>
+    <ellipse class="glow" cx="760" cy="150" rx="280" ry="180" fill="url(#cool)" style="animation-delay: -5s"/>
+  </g>
+  <rect x=".75" y=".75" width="958.5" height="454.5" rx="27.25" fill="none" stroke="#232938" stroke-width="1.5"/>
+
+  <text class="kicker" x="888" y="86" text-anchor="end">CLAUDE CODE SKILL</text>
+  <text class="kicker" x="888" y="108" text-anchor="end">RUNS ON T3 CODE</text>
+
+  <!-- Wordmark, drawn as strokes so it never depends on an installed font. -->
+  <g transform="translate(72,186) scale(1.12)">
+    <use href="#slash" class="letter slash"/>
+    <use href="#slash" class="comet you" style="--t: .3; stroke-width: 7"/>
+    <path class="letter" d="M92,-96 V-20 Q92,0 112,0 H122 M74,-64 H122"/>
+    <path class="letter" d="M144,-32 H208 A32,32 0 1 0 198.6,-9.4"/>
+    <path class="letter" d="M296,-64 V0 M296,-32 A32,32 0 1 0 232,-32 A32,32 0 1 0 296,-32"/>
+    <path class="letter" d="M328,-64 V0 M328,-38 A22,26 0 0 1 372,-38 V0 M372,-38 A22,26 0 0 1 416,-38 V0"/>
+  </g>
+
+  <!-- Ribbon: one line in, parallel lanes, one line out. -->
+  <use href="#in" class="lane you"/>
+  <use href="#lane-up" class="lane builder"/>
+  <use href="#lane-mid" class="lane lead"/>
+  <use href="#lane-low" class="lane builder"/>
+  <use href="#to-docs" class="lane playtester"/>
+  <use href="#to-you" class="lane copywriter"/>
+
+  <use href="#in" class="comet you" style="--t: .7"/>
+  <use href="#lane-up" class="comet long builder" style="--t: 1.7"/>
+  <use href="#lane-mid" class="comet long lead" style="--t: 1.78"/>
+  <use href="#lane-low" class="comet long builder" style="--t: 1.86"/>
+  <use href="#to-docs" class="comet playtester" style="--t: 3.5"/>
+  <use href="#to-you" class="comet copywriter" style="--t: 4.5"/>
+
+  <g class="lead" transform="translate(252,300)" style="--t: 1.35">
+    <circle class="ripple" r="15"/>
+    <g class="pop"><rect class="glyph" x="-12" y="-12" width="24" height="24" rx="3" transform="rotate(45)"/></g>
+  </g>
+  <text class="model" x="252" y="266" text-anchor="middle">FABLE 5.2</text>
+
+  <g class="builder" transform="translate(440,252)" style="--t: 2.25">
+    <circle class="ripple" r="14"/>
+    <rect class="glyph pop" x="-11" y="-11" width="22" height="22" rx="4"/>
+  </g>
+  <text class="model" x="440" y="226" text-anchor="middle">OPUS 5.5</text>
+
+  <g class="lead" transform="translate(440,300)" style="--t: 2.33">
+    <g class="pop"><rect class="glyph" x="-6" y="-6" width="12" height="12" rx="2" transform="rotate(45)"/></g>
+  </g>
+
+  <g class="builder" transform="translate(440,348)" style="--t: 2.41">
+    <circle class="ripple" r="14"/>
+    <rect class="glyph pop" x="-11" y="-11" width="22" height="22" rx="4"/>
+  </g>
+  <text class="model" x="440" y="384" text-anchor="middle">OPUS 5.5</text>
+
+  <g class="playtester" transform="translate(664,300)" style="--t: 2.9">
+    <circle class="ripple" r="15"/>
+    <g class="shake">
+      <path class="glyph pop" d="M0,-14 L14,11 H-14 Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+    </g>
+  </g>
+  <text class="model" x="664" y="266" text-anchor="middle">GPT-6.2 ASTRA</text>
+
+  <g class="copywriter" transform="translate(776,300)" style="--t: 4.05">
+    <circle class="ripple" r="14"/>
+    <circle class="glyph pop" r="12"/>
+  </g>
+  <text class="model" x="776" y="342" text-anchor="middle">GEMINI 4 NEON</text>
+
+  <g class="you" transform="translate(884,300)" style="--t: 5.05">
+    <circle class="ripple" r="15"/>
+    <circle r="12" fill="#0c0e14" stroke="currentColor" stroke-width="3"/>
+    <circle class="seal" r="12" fill="currentColor"/>
+    <path class="check" d="M-5.5,.5 L-1.5,4.5 L6,-4.5" fill="none" stroke="#0c0e14" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text class="model" x="884" y="266" text-anchor="middle">YOU</text>
+
+  <text class="caption one" x="72" y="424">One command.</text>
+  <text class="caption two" x="480" y="424" text-anchor="middle">Four models.</text>
+  <text class="caption three" x="896" y="424" text-anchor="end">One reviewed branch.</text>
+</svg>
