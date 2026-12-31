@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="404" viewBox="0 0 960 404" role="img" aria-labelledby="title desc">
   <title id="title">How a handoff works</title>
-  <desc id="desc">Flowchart. The Lead writes a BRIEF with seven fields: for, role, goal, context, done when, do not, return. The child agent works in its own worktree and sees only that brief. It keeps working until the DONE WHEN check passes, then sends the RETURN report back to the Lead.</desc>
+  <desc id="desc">Flowchart. The Lead writes a BRIEF with seven fields: for, role, goal, context, done when, do not, return. The child agent works in its own worktree and sees only that brief. It keeps working until the DONE WHEN check passes and its work is committed, then sends the RETURN report, with its branch and commit, back to the Lead.</desc>
 
   <style>
     svg {
@@ -128,7 +128,7 @@
   </g>
   <text class="note" x="728" y="124" text-anchor="middle">not yet: keep working</text>
   <text class="note" x="848" y="254">passes</text>
-  <text class="note" x="470" y="380" text-anchor="middle">RETURN: files changed, test output, anything unsure</text>
+  <text class="note" x="470" y="380" text-anchor="middle">RETURN: branch and commit, files changed, test output</text>
 
   <use href="#to-brief" class="comet lead" style="--t: .8"/>
   <use href="#to-child" class="comet lead" style="--t: 2.3"/>
@@ -151,10 +151,10 @@
       <use href="#row" class="row" style="--t: 1.66"/>
       <use href="#row" class="row no" style="--t: 4"/>
       <use href="#row" class="row ok" style="--t: 6.5"/>
-      <text class="key" x="238">DONE WHEN</text><text class="value" x="322">the slice's tests pass</text>
+      <text class="key" x="238">DONE WHEN</text><text class="value" x="322">tests pass, committed</text>
     </g>
     <g transform="translate(0,290)"><use href="#row" class="row" style="--t: 1.75"/><text class="key" x="238">DO NOT</text><text class="value" x="322">touch other paths</text></g>
-    <g transform="translate(0,316)"><use href="#row" class="row" style="--t: 1.84"/><text class="key" x="238">RETURN</text><text class="value" x="322">files, tests, doubts</text></g>
+    <g transform="translate(0,316)"><use href="#row" class="row" style="--t: 1.84"/><text class="key" x="238">RETURN</text><text class="value" x="322">branch, files, tests</text></g>
   </g>
 
   <g class="lead" transform="translate(104,214)" style="--t: .3">

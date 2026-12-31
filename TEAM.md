@@ -35,11 +35,13 @@ Either one needs the human first: stop and ask.
 
 - Every handoff uses the BRIEF format below. A child agent sees its brief and nothing else, so the brief is complete.
 - A task is done only when its DONE WHEN check passes.
-- Maximum 3 review rounds, and 4 agent-to-agent handoffs without a human.
+- Maximum 3 review rounds.
+- Approving `SPEC.md` approves the run's delegations: one Builder per slice, up to 3 review rounds, one Copywriter. Any other handoff needs the human first: work outside `SPEC.md`, a fourth review round, a child starting a child of its own.
 - One writer per checkout: parallel slices touch different files, each in its own worktree.
+- The Lead integrates on a run branch (`feat/<task>`), created from the base branch before the first `delegate_task`. Each writing child commits on its own worktree branch and returns the branch and commit; the Lead merges those branches into the run branch. A worktree starts from the Lead's last commit, so the Lead commits before each batch.
 - Never touch `.env*`, database migrations, CI configuration or deploy configuration without asking the human.
-- Never merge, deploy or force-push. The human does those.
-- `SPEC.md` is a working file of the run: keep it out of commits.
+- Never merge into main or a production branch, never deploy, never force-push. The human does those.
+- `SPEC.md` is a working file of the run: keep it out of commits by listing it in `.git/info/exclude`.
 
 ## Machines
 
@@ -55,7 +57,7 @@ A machine can host a child when all three hold:
 - **Project.** `t3_project_list` with that `environmentId` has a project whose `repositoryIdentity.canonicalKey` equals this repository's. Project ids differ per machine: pass that project's `id` as `target.projectId`, next to `target.environmentId`.
 - **Check.** The brief's DONE WHEN can run there. A check that needs what only this machine holds (a local `.env`, a running database, a signed-in CLI) keeps the slice here.
 
-Another machine sees only what is on the git remote, so a brief that crosses machines carries three more things:
+Another machine sees only what is on the git remote. With no remote, every child runs on this machine. A brief that crosses machines carries three more things:
 
 - CONTEXT names a pushed branch to start from, and the child's first step is to fetch it and branch from it. Push the run's base branch first; it is never a production branch.
 - CONTEXT holds the slice's `SPEC.md` section in full, because `SPEC.md` is never committed.
@@ -110,9 +112,10 @@ BRIEF FOR: @opus
 ROLE:      builder
 GOAL:      <one slice, in one sentence>
 CONTEXT:   SPEC.md section <n>. Read the repository's AGENTS.md and follow its test commands.
-DONE WHEN: `<the repository's test command for the affected spec>` passes and a new test covers <case>.
-DO NOT:    touch files outside <paths>, change package.json, add or run migrations, write to production, delete files, branches or data.
-RETURN:    files changed, test output, anything you were unsure about.
+DONE WHEN: `<the repository's test command for the affected spec>` passes, a new test covers <case>,
+           and the work is committed on your worktree's branch.
+DO NOT:    touch files outside <paths>, change package.json, add or run migrations, switch branches, merge, write to production, delete files, branches or data.
+RETURN:    branch and commit, files changed, test output, anything you were unsure about.
 ```
 
 ### Playtester
@@ -121,10 +124,12 @@ RETURN:    files changed, test output, anything you were unsure about.
 BRIEF FOR: @astra
 ROLE:      playtester (read-only)
 GOAL:      Break this change. Find bugs a real user would hit.
-CONTEXT:   Task: <task>. Combined diff from the builders. SPEC.md.
-DONE WHEN: you tried: empty input, huge input, two tabs at once, slow network,
-           unicode (e.g. "Piña"), expired auth, missing permissions,
-           another tenant's or workspace's data.
+CONTEXT:   Task: <task>. The run branch and its combined diff. SPEC.md.
+DONE WHEN: you tried every check that applies to this product and named the ones that do not.
+           Always: empty input, huge input, unicode (e.g. "Piña"), malformed input.
+           Command-line tools: bad arguments, closed or redirected stdin and stdout.
+           Apps and services: two tabs at once, slow network, expired auth,
+           missing permissions, another tenant's or workspace's data.
 DO NOT:    edit or fix anything. Report only.
 RETURN:    numbered list. Each: repro steps, expected, actual, severity 1-3.
 ```
@@ -136,7 +141,8 @@ BRIEF FOR: @neon
 ROLE:      copywriter
 GOAL:      Update the docs and UI strings for this feature.
 CONTEXT:   SPEC.md, the final diff. Tone: short sentences, no jargon, no hype.
-DONE WHEN: every new user-facing string has copy and every affected guide is current.
+DONE WHEN: every new user-facing string has copy, every affected guide is current,
+           and the work is committed on your worktree's branch.
 DO NOT:    touch anything outside the docs, README, changelog and <the UI string files>.
-RETURN:    edited files and a 3-line summary of what changed for the user.
+RETURN:    branch and commit, edited files and a 3-line summary of what changed for the user.
 ```

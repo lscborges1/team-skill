@@ -21,10 +21,10 @@ A [Claude Code](https://claude.com/claude-code) skill that turns a task into a m
 1. **Grill.** `/team` interviews you until three things are agreed: the task in one sentence, an acceptance test the Lead can check, and the decisions taken along the way. Pass an agents.chat task id instead of a description and the task body supplies them.
 2. **Launch.** It opens a new T3 Code thread titled `Lead: <task>` and hands you the link.
 3. **Spec.** The Lead reads the codebase, writes `SPEC.md` (goal, files touched, risks, test plan) and stops for your approval.
-4. **Build.** The Lead splits the work into slices that touch different files, starts one Builder per slice in its own worktree, and keeps the hardest slice.
-5. **Review.** The Playtester gets the combined diff and reports bugs without fixing any. The Lead fixes them, for three rounds at most.
+4. **Build.** The Lead splits the work into slices that touch different files, starts one Builder per slice in its own worktree, and keeps the hardest slice. Each Builder commits on its own branch, and the Lead merges those into a run branch (`feat/<task>`).
+5. **Review.** The Playtester gets the run branch and its combined diff, and reports bugs without fixing any. The Lead fixes them, for three rounds at most.
 6. **Docs.** The Copywriter updates docs, README, changelog and the UI strings its brief names.
-7. **Report.** The Lead reports slices, owners, test results and open risks. Merging is yours.
+7. **Report.** The Lead reports slices, owners, test results and open risks. Merging the run branch is yours.
 
 ## The team
 
@@ -59,10 +59,10 @@ RETURN:    <exactly what to report back>
 
 - **Never write to production.** No deploy, no push or merge to a production branch, no command against a production database, server or API.
 - **Never delete.** No deleting files the task didn't create, branches, data or records.
-- **Never merge, deploy or force-push.** You do those.
+- **Never merge into main, deploy or force-push.** The Lead only merges the children's branches into the run branch. The rest is yours.
 - **Ask first** before touching `.env*`, database migrations, CI or deploy configuration.
 - **One writer per checkout.** Parallel slices touch different files, each in its own worktree.
-- **Bounded loops.** Three review rounds and four agent-to-agent handoffs at most without a human.
+- **Bounded delegation.** Approving `SPEC.md` approves one Builder per slice, up to three review rounds and one Copywriter. Anything else needs you first: work outside the spec, a fourth review round, a child starting a child of its own.
 
 ## Requirements
 
@@ -121,7 +121,7 @@ If T3 Code is linked to several of your machines, the Lead spreads the children 
 Everything lives in `TEAM.md`:
 
 - **Models.** Edit the Roles table and the handle map below it (`@opus`, `@astra`, `@neon` to provider and model id). The Lead's model is also set in `SKILL.md`, step 3.
-- **Limits.** The Rules section holds the review rounds, the handoff cap and the files nobody touches without asking.
+- **Limits.** The Rules section holds the review rounds, what a spec approval covers and the files nobody touches without asking.
 - **Role prompts.** The Playtester's checklist and the Copywriter's tone are plain text. Adjust them to your product.
 
 Your repository's own `AGENTS.md` or `CLAUDE.md` still holds the engineering rules. Where it disagrees with `TEAM.md`, the repository wins.
